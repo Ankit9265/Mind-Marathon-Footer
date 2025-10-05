@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OLYMPIAD RANKING</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+        line-height: 1.4;
+        font-size: 18px;
+        font-weight: 500;
+        overflow-x: hidden;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .content1 {
+        background-color: #ffca84;
+        display: flex;
+        padding-bottom: 3rem;
+        padding-top: 3rem;
+        text-align: justify;
+        color: #333;
+        margin-bottom: 0;
+      }
+      .content1 p {
+        padding-left: 12rem;
+        padding-right: 4rem;
+      }
+      .content1 h1 {
+        padding-left: 12rem;
+        padding-right: 10rem;
+      }
+      .content1 img {
+        padding-right: 12rem;
+      }
+
+      .content2 h1 {
+        padding-left: 12rem;
+        padding-right: 12rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        background-color: #ffde59;
+        font-size: 30px;
+        line-height: 1.42857143;
+        color: #333;
+      }
+      .content3 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+      }
+      .content3 h4 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        font-size: 22px;
+        text-transform: uppercase;
+      }
+      .box {
+        font-size: 18px;
+        border: 2px dashed #999;
+        padding: 18px 24px;
+        border-radius: 12px;
+        font-weight: 400;
+      }
+      ol {
+        counter-reset: outer;
+        list-style: none;
+        padding-left: 1.5rem;
+      }
+      ol > li {
+        counter-increment: outer;
+        margin-bottom: 8px;
+      }
+      ol > li::before {
+        content: counter(outer) ". ";
+        font-weight: bold;
+        margin-right: 0.3rem;
+      }
+
+      /* Nested ol will use normal 1,2,3 numbering */
+      ol ol {
+        list-style-type: decimal;
+        counter-reset: none;
+        margin-top: 8px;
+        padding-left: 3rem;
+      }
+      ol ol li::before {
+        content: none;
+      }
+      .rank-section {
+        padding-left: 12rem;
+        padding-right: 12rem;
+        padding-bottom: 2rem;
+        background-color: #ffde59;
+      }
+
+      .rank-section h2 {
+        font-size: 28px;
+        font-weight: 750;
+        margin-bottom: 2rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        text-transform: uppercase;
+        color: #000;
+      }
+
+      .rank-cards {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .card {
+        width: 180px;
+        height: 250px;
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        box-shadow: 2px 3px 0 0 #b7b6b6;
+      }
+
+      .card-header {
+        background-color: #2c2c99;
+        color: white;
+        padding: 12px 8px;
+        font-weight: bold;
+        font-size: 18px;
+        text-transform: uppercase;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .card-header.orange {
+        background-color: #ff7f2a;
+      }
+
+      .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+        font-size: 17px;
+        color: #000;
+        line-height: 1.4;
+      }
+
+      .card-body small {
+        display: block;
+        margin-top: 8px;
+        font-size: 11px;
+      }
+      .content4 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-top: 2rem;
+      }
+      .content4 h2 {
+        background-color: #ffde59;
+        padding-left: 1rem;
+        margin-bottom: 1rem;
+      }
+      .content5 {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .content5 h1 {
+        color: white;
+        padding-left: 12rem;
+        padding-right: 12rem;
+        background-color: #2c2c99;
+      }
+      .content6 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+      }
+      /* second */
+      .rank-container {
+        padding-left: 12rem;
+        padding-right: 12rem;
+        padding-bottom: 2rem;
+        background-color: #40389d;
+      }
+
+      .rank-container h2 {
+        font-size: 28px;
+        font-weight: 750;
+        margin-bottom: 2rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        text-transform: uppercase;
+        color: #ffde59;
+      }
+
+      .rank-list {
+        display: flex;
+
+        justify-content: center;
+        gap: 1.5rem;
+      }
+
+      .rank-box {
+        width: 180px;
+        height: 250px;
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        box-shadow: 2px 3px 0 0 #b7b6b6;
+      }
+
+      .rank-title {
+        background-color: #ffde59;
+        color: black;
+        padding: 12px 8px;
+        font-weight: bold;
+        font-size: 18px;
+        text-transform: uppercase;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .rank-title.orange {
+        background-color: #ff7f2a;
+      }
+
+      .rank-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+        font-size: 17px;
+        color: #000;
+        line-height: 1.4;
+      }
+
+      .rank-info small {
+        display: block;
+        margin-top: 8px;
+        font-size: 11px;
+      }
+      .content7 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-top: 2rem;
+      }
+      .content7 h2 {
+        background-color: #40389d;
+        padding-left: 1rem;
+        margin-bottom: 1rem;
+        color: white;
+      }
+      .content8 {
+        margin-left: 32rem;
+        margin-top: 2rem;
+      }
+      .button-8 {
+        border-radius: 8px;
+        background-color: #1c2951;
+        border: 3px solid #1c2951;
+        box-shadow: 0 2px 7px 0 rgb(0 0 0 / 42%);
+        color: #ffffff;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 20px;
+        width: 260px;
+        transition: all 0.5s;
+        cursor: pointer;
+        margin: 4px;
+      }
+      .button-8 span {
+        display: inline-block;
+        transition: transform 0.5s ease; /* smooth text move */
+      }
+
+      .button-8:hover span {
+        transform: translateX(-10px); /* text slides left */
+      }
+      .button-8 span::after {
+        content: " → Click Here"; /* text jo hover pe dikhna hai */
+        position: absolute;
+        left: 100%; /* start outside right */
+        opacity: 0;
+        transition: all 0.5s ease;
+        white-space: nowrap;
+      }
+      .content9 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+      }
+      .content9 h1 {
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .content9 h2 {
+        padding: 9px 12px;
+        border: 3px solid #000;
+        margin: 5px;
+        border-radius: 15px;
+        color: #000;
+        font-weight: 600;
+        background: #e4f4ff;
+        font-size: 16px;
+      }
+      .content9 p {
+        background-color: #fff5e6;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-bottom: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 5rem;
+        padding-top: 1rem;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content1">
+      <div>
+        <h1>OLYMPIAD RANKING</h1>
+        <p>
+          The Olympiad Ranking of the students is a mathematical analysis of
+          their academic scores compared to the scores of other students. The
+          Ranking for Olympiad exams is determined considering the scores of
+          both rounds. The scores are converted into ranks. The Olympiad Ranking
+          criteria are well described by the Minds Marathon. The student is
+          eligible to perceive rank when he/she fits into the ranking criteria.
+          There are amazing prizes for the first 4 rank holders. The ranking is
+          determined by the grading system.
+        </p>
+      </div>
+      <img
+        src="https://d21jfbz7ftz185.cloudfront.net/assets/user_assets/custom/img/ito-olympiad-ranking.webp"
+      />
+    </div>
+    <div class="content2">
+      <h1>CRITERIA FOR QUALIFICATION FOR SCHOOL THROUGH REGISTERED</h1>
+    </div>
+    <div class="content3">
+      <h4>OFFLINE EXAM</h4>
+      <div class="box">
+        <p>
+          Students who meet one of the two requirements below will be eligible
+          for winning National Ranks.
+        </p>
+        <ol>
+          <li>
+            Class-wise for top 20% of students', due priority to marks scored in
+            exam will be given.
+          </li>
+          <li>If in case of tie the following criteria will be checked -</li>
+
+          <ol>
+            <li>Student's grade/percentage in previous class</li>
+            <li>Number of correct and wrong answers</li>
+            <li>Negative marks for wrong answers</li>
+            <li>Neatness marks can be added</li>
+            <li>
+              Class Topper: At least 10 students from a class appear in the
+              exam, & scores at least 50% marks. In the case of section-wise
+              registrations, Class toppers will be from each section where
+              participation in each section exceeds 25 nos.
+            </li>
+          </ol>
+        </ol>
+        <p>
+          If two or more students receive the same grade in any of the following
+          categories, the grades assigned to the questions with internal marking
+          ratios will be added together. If two or more students receive
+          identical scores across all sections, they will be given the same rank
+          and the scholarship money will be divided among them.
+        </p>
+        <p style="color: #a52d00; font-style: ital">
+          **Schools selecting online exam can refer to the online exam
+          evaluation criteria.
+        </p>
+      </div>
+    </div>
+    <div class="rank-section">
+      <h2>OFFLINE EXAM RANKS</h2>
+      <div class="rank-cards">
+        <div class="card">
+          <div class="card-header">NATIONAL <br />RANK 1</div>
+          <div class="card-body">Rs. 1,00,000 FOR 8 STUDENTS</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header orange">
+            NATIONAL<br />
+            RANK 2
+          </div>
+          <div class="card-body">Rs. 40,000 FOR 10 STUDENTS</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            NATIONAL<br />
+            RANK 3
+          </div>
+          <div class="card-body">
+            10 STUDENTS WILL BE AWARDED<br />
+            Rs. 20,000
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header orange">NATIONAL <br />RANK 4</div>
+          <div class="card-body">
+            100 STUDENTS WILL BE AWARDED<br />
+            Rs. 6,000
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">STATE RANK <br />1 TO 10</div>
+          <div class="card-body">
+            MEDAL & SCHOLARSHIPS<br />
+            WILL BE AWARDED
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header orange">STATE RANK <br />11 TO 25</div>
+          <div class="card-body">
+            EXCELLENCE MEDAL AWARD<br />
+            WILL BE AWARDED
+            <small
+              >(Only For Students Registered Through School for Offline/Online
+              Exam)</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content4">
+      <h2>RANKING TERMS & CONDITIONS FOR OFFLINE EXAMS:</h2>
+      <div class="box">
+        <ol>
+          <li>
+            The queries related to Question Papers, OMR Answer sheet re-checking
+            & marks re-evaluation will be entertained within only 20 days after
+            the result is declared. Minds Marathon will not entertain any such
+            queries after the same.
+          </li>
+          <li>
+            Minds Marathon will discard the previous rounds of OMR answer sheets
+            after one month since the result is declared according to the
+            company policies. If the OMR answer sheets' soft copy is required,
+            school has to request the same within 20 days of the result is
+            declared.
+          </li>
+        </ol>
+        <h3>NOTE:</h3>
+        <ol>
+          <li>
+            Re-checking / Re-evaluation process is chargeable i.e. Rs. 500/-
+            (per subject-per OMR). (For First Round only)*
+          </li>
+          <li>
+            Providing OMR answer sheet soft copy, re-checking & re-evaluation is
+            allowed for the first round only.
+          </li>
+          <li>
+            Since in the 2nd Round only a few thousand students are selected,
+            their OMR Answer sheets are scanned in OMR Machine twice to
+            eliminate any possibility of an error. For the same reason, the
+            answer sheets will not be scanned again for re-checking or
+            re-evaluation purposes nor the soft copy will be provided for the
+            same. Any queries regarding the same will not be entertained.
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="content5">
+      <h1>
+        CRITERIA FOR QUALIFICATION FOR STUDENTS - ONLINE EXAM EVALUATION
+        CRITERIA
+      </h1>
+    </div>
+    <div class="content6">
+      <div class="box">
+        <ol>
+          <li>
+            Marks scored in Sections in the exam accorded higher priority.
+          </li>
+          <li>Time taken to complete the exam will accord higher priority.</li>
+          <li>
+            If the situation demands, negative marking (0.25) will be there as a
+            tie-breaker.
+          </li>
+          <li>
+            For Tough Ties, ITO has provided some questions internal marking
+            ratio. In a very close call, the same ratio will be applicable in
+            evaluation.
+          </li>
+          <li>
+            At any point in time, ITO is not liable to provide anyone internal
+            marking details. It is a confidential evaluation process.
+          </li>
+          <li>
+            Only Ranks will be shown in the Results, as percentage/Pass OR Fail
+            is not applicable
+          </li>
+          <li>
+            In case two or more students score the same marks under all the
+            categories above, they will be awarded the same rank & the
+            scholarship amount will be shared among students.
+          </li>
+          <p>
+            In case of level 2 exams, ranks will be accorded on the following:
+          </p>
+        </ol>
+      </div>
+    </div>
+    <div class="rank-container">
+      <h2>INDIVIDUAL STUDENT RANKS (ONLINE EXAM)</h2>
+      <div class="rank-list">
+        <div class="rank-box">
+          <div class="rank-title">
+            NATIONAL<br />
+            RANK 1
+          </div>
+          <div class="rank-info">Rs. 1,00,000 FOR 8 STUDENTS</div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-title orange">NATIONAL <br />RANK 2</div>
+          <div class="rank-info">Rs. 40,000 FOR 10 STUDENTS</div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-title">
+            NATIONAL<br />
+            RANK 3
+          </div>
+          <div class="rank-info">
+            10 STUDENTS WILL BE AWARDED<br />
+            Rs. 20,000
+          </div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-title orange">
+            NATIONAL<br />
+            RANK 4
+          </div>
+          <div class="rank-info">
+            100 STUDENTS WILL BE AWARDED<br />
+            Rs. 6,000
+          </div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-title">STATE RANK <br />1 TO 10</div>
+          <div class="rank-info">
+            MEDAL & SCHOLARSHIPS<br />
+            WILL BE AWARDED
+          </div>
+        </div>
+
+        <div class="rank-box">
+          <div class="rank-title orange">
+            STATE RANK<br />
+            11 TO 25
+          </div>
+          <div class="rank-info">
+            BEST PERFORMER TITLE
+            <small>(For Students Registered Individually)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content7">
+      <h2>RANKING TERMS & CONDITIONS FOR ONLINE EXAM:</h2>
+      <div class="box">
+        <ol>
+          <p>(Through School / Individually)</p>
+          <li>
+            After completion of the exam, results will be announced with the
+            percentage secured (only for Round 1). Since, marks/scores are
+            evaluated automatically by the system, no revaluation is done for
+            online exam..
+          </li>
+          <li>Only final ranks will be shown in the result (Round 2).</li>
+          <li>
+            In case two or more students score the same marks under all the
+            categories above, they will be awarded the same rank & the
+            scholarship amount will be shared among students.
+          </li>
+        </ol>
+        <h3>IMPORTANT TERMS REGARDING NATIONAL RANKS::</h3>
+        <ol>
+          <li>
+            According to the Minds Marathon Policies, National Rank 1 & National
+            Rank 2 winners' scholarship amounts are divided into certain years.
+            The divided scholarship amount will be provided to the scholarship
+            winner till the limit of the scholarship amount's extent.
+          </li>
+          <li>
+            The National Scholarship is aimed to provide Educational Benefits to
+            extraordinary performing students. For the same reason, the Minds
+            Marathon Management has set policies to split the National Rank
+            Scholarships in certain years.
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="content8">
+      <button class="button-8"><span>REGISTER NOW</span></button>
+      <button class="button-8"><span>LOGING NOW</span></button>
+    </div>
+    <div class="content9">
+      <h1>FAQ</h1>
+      <h2>WHAT ARE THE CRITERIA FOR RANKING?</h2>
+      <p>
+        Students are awarded national ranks, state ranks and school level ranks
+        respectively. Some of the criterion that decides the rank are the total
+        score and the time taken to attempt the exam. Students who complete the
+        test in the shortest time possible are awarded exciting prizes. If there
+        are two or more participants with the same score, then the rank will be
+        judged on two criteria. The first being, the maximum number of correct
+        answers given, the shortest time is taken, the number of incorrect
+        answers, and the total number of correct questions. Students who achieve
+        National Rank 1 are awarded a cash prize of 1,00,000 Rs. Students with
+        National Rank 2 are awarded a cash prize of 40,000 Rs. 10 Students with
+        National Rank 3 are awarded Rs. 20,000. 100 Students with National Rank
+        4 are awarded Rs.6000. Those achieving State Ranks between 1 to 10 are
+        awarded scholarships. Excellence Medal Award is given to those who
+        participate through school and rank between State Rank 11 to 25. Best
+        Performer Title is given to those who participate individually (Online
+        Exam) and rank between State Rank 11 to 100.
+      </p>
+    </div>
+  </body>
+</html>

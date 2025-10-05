@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OLYMPIAD EXAM SCHEDULE</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+        line-height: 1.4;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .content1 {
+        background-color: #bde9ff;
+        text-align: center;
+        margin: 0;
+      }
+      .content1 p {
+        padding-right: 12rem;
+        padding-left: 12rem;
+        padding-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content1 h2 {
+        padding-top: 2rem;
+        padding-bottom: 0rem;
+      }
+      .content2 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content2 table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      .content2 table tr,
+      td {
+        border: 2px solid black;
+        padding: 16px;
+      }
+      .content2 th {
+        background-color: #bde9ff;
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .content3 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content3 p {
+        font-size: 18px;
+        font-weight: 500;
+        margin: 0 0 10px;
+      }
+      .content3 i {
+        color: #a52d00;
+      }
+      .content3 h3 {
+        margin: 0;
+      }
+
+      .content3 table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        margin-bottom: 2rem;
+        margin-top: 2rem;
+      }
+      .content3 tr,
+      th,
+      td {
+        border: 2px solid black;
+        padding: 14px;
+        font-weight: 400;
+      }
+      .content3 th {
+        background-color: #bde9ff;
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .h2 {
+        background-color: #40389d;
+        color: white;
+        padding-left: 12rem;
+        padding-right: 12rem;
+      }
+      .h2 h2 {
+        font-size: 30px;
+        padding-bottom: 10px;
+        padding-top: 15px;
+      }
+
+      .content4 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content4 p {
+        font-size: 18px;
+        font-weight: 500;
+        margin: 0 0 10px;
+      }
+      .content4 i {
+        color: #a52d00;
+      }
+
+      .content4 table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      .content4 tr,
+      th,
+      td {
+        border: 1px solid black;
+        padding: 14px;
+        font-weight: 400;
+      }
+      .content4 th {
+        background-color: #bde9ff;
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .content5 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content5 h3 {
+        text-align: center;
+      }
+      .content5 p {
+        font-size: 18px;
+        font-weight: 500;
+        margin: 0 0 10px;
+      }
+      .content5 i {
+        color: #a52d00;
+      }
+      .content5 table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      .content5 tr,
+      th,
+      td {
+        border: 1px solid black;
+        padding: 14px;
+        font-weight: 400;
+      }
+      .content5 th {
+        background-color: #bde9ff;
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .content5 ul,
+      li {
+        font-weight: 500;
+        font-size: 18px;
+        color: #a52d00;
+      }
+      .content6 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .content6 table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      .content6 tr,
+      th,
+      td {
+        border: 1px solid black;
+        padding: 14px;
+        font-weight: 400;
+      }
+      .content6 th {
+        background-color: #bde9ff;
+        font-weight: 500;
+        font-size: 18px;
+      }
+      .content6 p {
+        padding-top: 1rem;
+        font-size: 18px;
+        font-weight: 500;
+        margin: 0 0 10px;
+        color: #a52d00;
+      }
+
+      .content7 {
+        margin-left: 12rem;
+        margin-right: 12rem;
+        margin-bottom: 2rem;
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .content7 h2 {
+        font-size: 25px;
+        color: #000;
+      }
+
+      .content7 h3 {
+        width: 100%;
+        font-size: 18px;
+        padding: 9px 12px;
+        border: 3px solid #000;
+        margin: 5px;
+        border-radius: 15px;
+        color: #000;
+        font-weight: 600;
+        background: #e4f4ff;
+      }
+      .content7 p {
+        background: #fff5e6;
+        padding: 18px;
+        text-align: justify;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content1">
+      <h2>OLYMPIAD EXAM SCHEDULE</h2>
+      <p>
+        Students of class 1 to 10 can now enroll their names individually or
+        through the school for Olympiad Exam for 2025-26. Olympiad exam dates
+        are different for online and offline examinations. Students
+        participating individually need to follow the online exam dates of
+        slot-1 and slot-2. School can refer to the dates of offline exam.
+      </p>
+    </div>
+    <div class="content2">
+      <h2>LAST DATE OF REGISTRATION</h2>
+      <p>
+        The last date to register for the Olympiad exam for 2025-26 is mentioned
+        below. Individual Students and schools can register before the last date
+        to enroll for this academic year
+      </p>
+      <table class="table1">
+        <tr>
+          <th>LAST DATE EXTENDED FOR SCHOOL REGISTRATION - ROUND 1</th>
+          <td>25th SEPTEMBER 2025</td>
+        </tr>
+
+        <tr>
+          <th>
+            LAST DATE FOR REGISTRATION BY INDIVIDUAL STUDENT - ROUND 1 (SLOT 1)
+          </th>
+          <td>25th OCTOBER 2025</td>
+        </tr>
+      </table>
+    </div>
+    <div class="content3">
+      <h2>(A) ANNUAL OLYMPIAD EXAM ROUND 1 DATES</h2>
+      <p>
+        <strong>ROUND1: </strong>Annual Olympiad Exam is conducted in 2 slots
+        for Round 1. Students can select the slot of their choice. Once the slot
+        is selected it can not be changed.
+      </p>
+      <p><i>(Individual Student Registration)</i></p>
+      <table>
+        <tr>
+          <th>OLYMPIAD EXAM SUBJECTS</th>
+          <th>CLASS</th>
+          <th>SLOT 1 OF ROUND 1</th>
+          <th>SLOT 2 OF ROUND 1</th>
+          <th>TAKE EXAM FROM</th>
+        </tr>
+        <tr>
+          <td>ICO - INTERNATIONAL COMPUTER OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>1st DECEMBER, 2025</td>
+          <td>5th JANUARY, 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>NSSO - NATIONAL SOCIAL STUDIES OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>2nd DECEMBER, 2025</td>
+          <td>6th JANUARY, 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>GKIO - GENERAL KNOWLEDGE INTERNATIONAL OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>3rd DECEMBER, 2025</td>
+          <td>7th JANUARY, 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>EIO - ENGLISH INTERNATIONAL OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>4th DECEMBER, 2025</td>
+          <td>8th JANUARY, 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>ISO - INTERNATIONAL SCIENCE OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>5th DECEMBER, 2025</td>
+          <td>9th JANUARY, 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>IMO - INTERNATIONAL MATHS OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>6th DECEMBER, 2025</td>
+          <td>10th JANUARY 2026</td>
+          <td>ITO MOBILE APP</td>
+        </tr>
+        <tr>
+          <td>NESO - NATIONAL ESSAY OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>8th DECEMBER, 2025</td>
+          <td>12th JANUARY 2026</td>
+          <td>ITO WEBSITE</td>
+        </tr>
+        <tr>
+          <td>IDO - INTERNATIONAL DRAWING OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>9th DECEMBER, 2025</td>
+          <td>13th JANUARY 2026</td>
+          <td>ITO WEBSITE</td>
+        </tr>
+      </table>
+      <p>
+        <i
+          >**These are the tentative dates for online exam. The final exam
+          schedule will be updated 20 days prior to the actual exam dates.</i
+        >
+      </p>
+      <h3>Note:</h3>
+      <p style="color: #ab2121">
+        - Students who qualify in the first Round need to give the Second round
+        exam.
+      </p>
+      <p style="color: #ab2121">
+        - Students qualified for the 2nd Round need to pay Rs. 120 as a
+        registration fee for the 2nd Round.
+      </p>
+    </div>
+    <div class="h2"><h2>OFFLINE OLYMPIAD EXAM DATES</h2></div>
+
+    <div class="content4">
+      <h2>(B) offline OLYMPIAD EXAM ROUND 1 DATES</h2>
+      <p>
+        <strong>ROUND1:</strong> Offline Annual Olympiad Exam is conducted in
+        respective schools. Students registered through the school need to
+        appear to the exams as per the schedule mentioned below.
+      </p>
+      <p><i>(School Registration)</i></p>
+      <table>
+        <tr>
+          <th>OLYMPIAD EXAM SUBJECTS</th>
+          <th>CLASS</th>
+          <th>ROUND 1</th>
+          <th>DAY</th>
+        </tr>
+        <tr>
+          <td>(GKIO) GENERAL KNOWLEDGE INTERNATIONAL OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>17th NOVEMBER 2025</td>
+          <td>MONDAY</td>
+        </tr>
+        <tr>
+          <td>(NESO) NATIONAL ESSAY OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>17th NOVEMBER 2025</td>
+          <td>MONDAY</td>
+        </tr>
+        <tr>
+          <td>(EIO) ENGLISH INTERNATIONAL OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>18th NOVEMBER 2025</td>
+          <td>TUESDAY</td>
+        </tr>
+        <tr>
+          <td>(IDO) INTERNATIONAL DRAWING OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>18th NOVEMBER 2025</td>
+          <td>TUESDAY</td>
+        </tr>
+        <tr>
+          <td>(ISO) INTERNATIONAL SCIENCE OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>19th NOVEMBER 2025</td>
+          <td>WEDNESDAY</td>
+        </tr>
+        <tr>
+          <td>(IMO) INTERNATIONAL MATHS OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>20th NOVEMBER 2025</td>
+          <td>THURSDAY</td>
+        </tr>
+        <tr>
+          <td>(NSSO) NATIONAL SOCIAL STUDIES OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>21st NOVEMBER 2025</td>
+          <td>FRIDAY</td>
+        </tr>
+        <tr>
+          <td>(NHO) NATIONAL HINDI OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>21st NOVEMBER 2025</td>
+          <td>FRIDAY</td>
+        </tr>
+        <tr>
+          <td>(ICO) INTERNATIONAL COMPUTER OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>22nd NOVEMBER 2025</td>
+          <td>SATURDAY</td>
+        </tr>
+        <tr>
+          <td>(NLRO) NATIONAL LOGICAL REASONING OLYMPIAD</td>
+          <td>CLASS 1 TO 10</td>
+          <td>22nd NOVEMBER 2025</td>
+          <td>SATURDAY</td>
+        </tr>
+      </table>
+    </div>
+    <div class="content5">
+      <h2>(C) MONTHLY OLYMPIAD TEST SCHEDULE</h2>
+      <p>
+        <i
+          >Students appearing for Online Monthly Olympiad Test can refer to the
+          below dates.</i
+        >
+      </p>
+      <h3>SUBJECTS AND DATES 2025-26</h3>
+      <table>
+        <tr>
+          <th>MONTHS</th>
+          <th>GK & ESSAY</th>
+          <th>ENGLISH & DRAWING</th>
+          <th>SCIENCE</th>
+          <th>MATHS</th>
+        </tr>
+        <tr>
+          <td>APRIL</td>
+          <td>05 APRIL - SATURDAY</td>
+          <td>12 APRIL - SATURDAY</td>
+          <td>19 APRIL - SATURDAY</td>
+          <td>26 APRIL - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>MAY</td>
+          <td>03 MAY - SATURDAY</td>
+          <td>10 MAY - SATURDAY</td>
+          <td>17 MAY - SATURDAY</td>
+          <td>24 MAY - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>JUNE</td>
+          <td>07 JUNE - SATURDAY</td>
+          <td>14 JUNE - SATURDAY</td>
+          <td>21 JUNE - SATURDAY</td>
+          <td>28 JUNE - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>JULY</td>
+          <td>05 JULY - SATURDAY</td>
+          <td>12 JULY - SATURDAY</td>
+          <td>19 JULY - SATURDAY</td>
+          <td>26 JULY - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>AUGUST</td>
+          <td>02 AUGUST - SATURDAY</td>
+          <td>09 AUGUST - SATURDAY</td>
+          <td>16 AUGUST - SATURDAY</td>
+          <td>23 AUGUST - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>SEPTEMBER</td>
+          <td>06 SEPTEMBER - SATURDAY</td>
+          <td>13 SEPTEMBER - SATURDAY</td>
+          <td>20 SEPTEMBER - SATURDAY</td>
+          <td>27 SEPTEMBER - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>OCTOBER</td>
+          <td>04 OCTOBER - SATURDAY</td>
+          <td>11 OCTOBER - SATURDAY</td>
+          <td>18 OCTOBER - SATURDAY</td>
+          <td>25 OCTOBER - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>NOVEMBER</td>
+          <td>01 NOVEMBER - SATURDAY</td>
+          <td>08 NOVEMBER - SATURDAY</td>
+          <td>15 NOVEMBER - SATURDAY</td>
+          <td>22 NOVEMBER - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>DECEMBER</td>
+          <td>12 DECEMBER - FRIDAY</td>
+          <td>13 DECEMBER - SATURDAY</td>
+          <td>20 DECEMBER - SATURDAY</td>
+          <td>27 DECEMBER - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>JANUARY</td>
+          <td>03 JANUARY - SATURDAY</td>
+          <td>16 JANUARY - FRIDAY</td>
+          <td>17 JANUARY - SATURDAY</td>
+          <td>24 JANUARY - SATURDAY</td>
+        </tr>
+        <tr>
+          <td>FEBRUARY</td>
+          <td>07 FEBRUARY - SATURDAY</td>
+          <td>14 FEBRUARY - SATURDAY</td>
+          <td>21 FEBRUARY - SATURDAY</td>
+          <td>20 FEBRUARY - FRIDAY</td>
+        </tr>
+        <tr>
+          <td>MARCH</td>
+          <td>07 MARCH - SATURDAY</td>
+          <td>14 MARCH - SATURDAY</td>
+          <td>21 MARCH - SATURDAY</td>
+          <td>28 MARCH - SATURDAY</td>
+        </tr>
+      </table>
+      <h2>Note:</h2>
+      <ul>
+        <li>
+          Student can take test in between <b>10 AM - 5 PM</b> on particular
+          test date.
+        </li>
+        <li>Test Duration <b>25 Minutes</b> per Test.</li>
+        <li>Test Questions <b>30</b> Format - MCQ.</li>
+      </ul>
+    </div>
+    <div class="h2"><h2>CLASS 11 AND 12 EXAM DATES</h2></div>
+    <div class="content6">
+      <table>
+        <tr>
+          <th>EXAM SUBJECTS</th>
+          <th>CLASS</th>
+          <th>DATE</th>
+          <th>DAY</th>
+        </tr>
+        <tr>
+          <td>Physics</td>
+          <td>Class 11 and 12</td>
+          <td>09th February, 2026</td>
+          <td>Monday</td>
+        </tr>
+        <tr>
+          <td>Chemistry</td>
+          <td>Class 11 and 12</td>
+          <td>10th February, 2026</td>
+          <td>Tuesday</td>
+        </tr>
+        <tr>
+          <td>Mathematics</td>
+          <td>Class 11 and 12</td>
+          <td>11th February, 2026</td>
+          <td>Wednesday</td>
+        </tr>
+        <tr>
+          <td>Biology</td>
+          <td>Class 11 and 12</td>
+          <td>12th February, 2026</td>
+          <td>Thursday</td>
+        </tr>
+      </table>
+      <p>
+        **These are the tentative dates for online exam. The final exam schedule
+        will be updated 20 days prior to the actual exam dates.
+      </p>
+    </div>
+    <div class="content7">
+      <h2>FAQ</h2>
+      <h3>WHAT IS THE DATE OF OLYMPIAD EXAM?</h3>
+      <p>
+        The Online Olympiad Exams of 2025-26 are scheduled from 01st December
+        2025 (Slot 1 of Round 1) and 05th January 2026 (Slot 2 of Round 1). The
+        schools registering for Offline Olympiad Exams of 2025-26 will have the
+        exams starting from 17th November, 2025 (Round 1).
+      </p>
+    </div>
+  </body>
+</html>
